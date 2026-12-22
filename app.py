@@ -36,6 +36,7 @@ st.markdown(
             border-radius: 12px;
             border: 1px solid #e2e8f0;
             background: #ffffff;
+            color: #0f172a;
             margin-top: 0.8rem;
         }
         .result-high {border-left: 6px solid #dc2626; background: #fef2f2;}

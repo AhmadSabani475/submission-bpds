@@ -40,9 +40,9 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Paket utama yang tercantum di `requirements.txt`: `scikit-learn==1.7.2`, `imbalanced-learn==0.14.1`, `pandas==2.3.2`, `numpy==2.3.3`, `joblib==1.5.2`, dan `streamlit`.
+Paket utama yang tercantum di `requirements.txt`: `scikit-learn==1.7.2`, `imbalanced-learn==0.14.1`, `pandas>=2.3.3,<3.0`, `numpy==2.3.3`, `joblib==1.5.2`, dan `streamlit`.
 
-> **Catatan:** Apabila ingin menjalankan ulang proses EDA, pelatihan model, serta menghasilkan ulang `model/dropout_model.joblib` dan `dashboard_data.csv`, jalankan seluruh sel pada [notebook.ipynb](notebook.ipynb) (pastikan `matplotlib`, `seaborn`, dan `jupyter` juga telah terinstal di environment Anda).
+> **Catatan:** Apabila ingin menjalankan ulang proses EDA, pelatihan model, serta menghasilkan ulang `model/dropout_model.joblib` dan `dashboard_data.csv`, jalankan seluruh sel pada [notebook.ipynb](notebook.ipynb) (instal paket visualisasi & notebook terlebih dahulu dengan `pip install matplotlib seaborn jupyter`).
 
 ## Business Dashboard
 
@@ -57,10 +57,16 @@ Dashboard ini dirancang agar tim manajemen dan akademik dapat memantau kondisi m
   - Risiko **Rendah** (< 30%): **213 mahasiswa (26,8%)**
 - **Perbandingan rasio *dropout* berdasarkan faktor utama:**
   - **Finansial:** kelancaran pembayaran UKT (`Tuition_fees_up_to_date`), status tunggakan utang (`Debtor`), dan status penerima beasiswa (`Scholarship_holder`).
-  - **Demografis:** jenis kelamin (`Gender`) dan usia saat mendaftar (`Age_at_enrollment`).
+  - **Demografis:** rasio *dropout* berdasarkan jenis kelamin (`Gender`), dilengkapi profil usia saat mendaftar (`Age_at_enrollment`) pada tabel daftar prioritas bimbingan.
   - **Akademik:** jumlah mata kuliah diambil/lulus serta rata-rata nilai pada semester 1 dan semester 2.
+- **Filter interaktif & daftar prioritas:** dilengkapi 4 filter (`Status Mahasiswa`, `Status UKT`, `Penerima Beasiswa`, dan `Tingkat Risiko`) serta tabel **Daftar Prioritas Bimbingan** yang telah difilter khusus untuk **361 mahasiswa aktif Risiko Tinggi** dan diurutkan dari `Risk_score` tertinggi.
 
-Link dashboard: [Akses Business Dashboard Metabase](<masukkan-link-dashboard-metabase-di-sini>)
+![Business Dashboard Jaya Jaya Institut](ahmad_rizki_sabani5-dashboard.png)
+
+Dashboard beserta *database instance* Metabase telah diekspor pada berkas `metabase.db.mv.db`. Setelah menjalankan Metabase menggunakan berkas tersebut (umumnya pada `http://localhost:3000`), Anda dapat masuk menggunakan kredensial berikut:
+
+- **Email:** `sabanirizki275@gmail.com`
+- **Password:** `ahmadSukses05`
 
 ## Menjalankan Sistem Machine Learning
 
@@ -86,7 +92,7 @@ streamlit run app.py
 
 Setelah dijalankan, aplikasi dapat diakses melalui browser pada alamat lokal yang ditampilkan di terminal (umumnya `http://localhost:8501`).
 
-Link prototype: [Aplikasi Deteksi Dini Risiko Dropout (Streamlit)](<masukkan-link-streamlit-di-sini>)
+Link prototype: [Aplikasi Deteksi Dini Risiko Dropout (Streamlit)](https://submission-bpds-mevdbrf8sbfbjbgh5v6qgg.streamlit.app/)
 
 ## Conclusion
 
